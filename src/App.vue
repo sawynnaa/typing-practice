@@ -110,19 +110,18 @@ onMounted(() => {
 </script>
 
 <template>
-  <div class="max-w-1000px mx-auto">
-    <div class="text-center mb-48px">
-      <h1 class="text-36px font-700 mb-8px color-#0a0a0a tracking-tight">中文打字练习</h1>
-      <p class="text-16px color-#737373">练习词组打字，提升输入速度</p>
+  <div class="max-w-[1000px] mx-auto">
+    <div class="text-center mb-[48px]">
+      <h1 class="text-[36px] font-bold mb-[8px] color-[#0a0a0a] tracking-tight">中文打字练习</h1>
     </div>
 
     <div v-if="!isFinished" class="game-area">
       <!-- 进度显示 -->
-      <div class="mb-40px">
+      <div class="mb-[40px]">
         <div class="progress-bar">
           <div class="progress-fill" :style="{ width: `${(currentIndex / WORDS_PER_GROUP) * 100}%` }"></div>
         </div>
-        <div class="text-center color-#737373 text-14px font-500">{{ currentIndex }} / {{ WORDS_PER_GROUP }}</div>
+        <div class="text-center color-[#737373] text-[14px] font-medium">{{ currentIndex }} / {{ WORDS_PER_GROUP }}</div>
       </div>
 
       <!-- 词组显示区域 -->
@@ -143,11 +142,11 @@ onMounted(() => {
 
       <!-- 输入区域 -->
       <div class="text-center">
-        <div class="mb-24px flex flex-col gap-8px items-center">
-          <span class="color-#737373 text-14px font-500 uppercase tracking-wide">当前词组</span>
-          <span class="text-32px font-700 color-#0a0a0a tracking-tight">{{ currentWord }}</span>
+        <div class="mb-[24px] flex flex-col gap-[8px] items-center">
+          <span class="color-[#737373] text-[14px] font-medium uppercase tracking-wide">当前词组</span>
+          <span class="text-[32px] font-bold color-[#0a0a0a] tracking-tight">{{ currentWord }}</span>
         </div>
-        <div class="mb-12px">
+        <div class="mb-[12px]">
           <input
             ref="inputRef"
             v-model="userInput"
@@ -158,7 +157,7 @@ onMounted(() => {
             autocomplete="off"
           />
         </div>
-        <p class="color-#a3a3a3 text-14px">输入正确后会自动跳转到下一个词组</p>
+        <p class="color-[#a3a3a3] text-[14px]">输入正确后会自动跳转到下一个词组</p>
       </div>
     </div>
 
@@ -166,21 +165,21 @@ onMounted(() => {
     <div v-else class="flex justify-center items-center">
       <div class="result-card">
         <div class="result-icon">✓</div>
-        <h2 class="text-28px font-700 color-#0a0a0a mb-40px tracking-tight">练习完成</h2>
+        <h2 class="text-[28px] font-bold color-[#0a0a0a] mb-[40px] tracking-tight">练习完成</h2>
         <div class="result-stats">
-          <div class="flex flex-col items-center gap-8px">
-            <div class="text-36px font-700 color-#0a0a0a leading-none tracking-tight">{{ charsPerMinute }}</div>
-            <div class="text-13px color-#737373 font-500 uppercase tracking-wide">字/分钟</div>
+          <div class="flex flex-col items-center gap-[8px]">
+            <div class="text-[36px] font-bold color-[#0a0a0a] leading-none tracking-tight">{{ charsPerMinute }}</div>
+            <div class="text-[13px] color-[#737373] font-medium uppercase tracking-wide">字/分钟</div>
           </div>
           <div class="stat-divider"></div>
-          <div class="flex flex-col items-center gap-8px">
-            <div class="text-36px font-700 color-#0a0a0a leading-none tracking-tight">{{ totalChars }}</div>
-            <div class="text-13px color-#737373 font-500 uppercase tracking-wide">总字数</div>
+          <div class="flex flex-col items-center gap-[8px]">
+            <div class="text-[36px] font-bold color-[#0a0a0a] leading-none tracking-tight">{{ totalChars }}</div>
+            <div class="text-[13px] color-[#737373] font-medium uppercase tracking-wide">总字数</div>
           </div>
           <div class="stat-divider"></div>
-          <div class="flex flex-col items-center gap-8px">
-            <div class="text-36px font-700 color-#0a0a0a leading-none tracking-tight">{{ Math.round((endTime! - startTime!) / 1000) }}</div>
-            <div class="text-13px color-#737373 font-500 uppercase tracking-wide">用时(秒)</div>
+          <div class="flex flex-col items-center gap-[8px]">
+            <div class="text-[36px] font-bold color-[#0a0a0a] leading-none tracking-tight">{{ Math.round((endTime! - startTime!) / 1000) }}</div>
+            <div class="text-[13px] color-[#737373] font-medium uppercase tracking-wide">用时(秒)</div>
           </div>
         </div>
         <button class="restart-btn" @click="restart">
